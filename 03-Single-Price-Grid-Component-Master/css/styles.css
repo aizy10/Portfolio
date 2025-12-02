@@ -1,0 +1,155 @@
+:root {
+--cyan: hsl(179, 62%, 43%); 
+--bright-yellow: hsl(71, 73%, 54%); 
+--light-gray: hsl(204, 43%, 93%); 
+--grayish-blue: hsl(218, 22%, 67%); 
+--dark-cyan: hsl(179, 58%, 51%); 
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+background-color: var(--light-gray);
+font-family: "Karla", sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 1.5rem;
+}
+
+
+.grid {
+display: grid;
+max-width: 650px;
+height: 400px;
+width: 600px;
+grid-template-areas: "header header" 
+                    "content1 content2"
+                    "content1 content2";
+}
+
+.header {
+color: var(--cyan);
+font-size: 16px;
+background-color: white;
+grid-area: header;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 20px 0 20px 0;
+border-radius: 8px 8px 0 0;
+}
+
+.header h1 {
+margin-inline: 20px;
+}
+
+.slogan {
+color: var(--bright-yellow);
+font-size: 16px;
+margin-inline: 20px;
+margin-top: 16px;
+}
+
+.description {
+color: var(--grayish-blue);
+line-height: 1.4;
+font-size: 1rem;
+margin-inline: 20px;
+margin-top: 10px;
+}
+
+.content1 {
+background-color: var(--cyan);
+grid-area: content1;
+border-radius: 0 0 0 8px;
+}
+
+.content1 h3 {
+color: white;
+margin: 20px;
+}
+
+.content1 p {
+font-size: 16px;
+color: white;
+}
+
+.price {
+margin-inline: 20px;
+font-size: 24px;
+font-weight: 700;
+}
+
+.content-description {
+margin-inline: 20px;
+margin-top: 10px;
+}
+
+.sign-up-button {
+background-color: var(--bright-yellow);
+color: white;
+font-weight: 700;
+padding: 12px;
+margin-top: 30px;
+margin-inline: 20px;
+width: 85%;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+transition: background-color 0.2s ease;
+}
+
+.sign-up-button:hover {
+background-color: hsl(71, 73%, 64%); 
+}
+
+.content2 {
+background-color: var(--dark-cyan);
+grid-area: content2;
+padding: 20px;
+border-radius: 0 0 8px 0;
+}
+
+.content2 h3 {
+color: white;
+margin-inline: 30px;
+}
+
+ul {
+list-style: none;
+color: white;
+margin-inline: 30px;
+padding: 20px 0;
+}
+
+@media (min-width: 320px) and (max-width: 600px) {
+.grid {
+grid-template-areas: 
+"header"
+"content1"
+"content2";
+height: auto;
+width: 100%;
+}
+
+.header {
+border-radius: 0px;
+}
+
+.content1, .content2 {
+border-bottom-left-radius: 0px;
+border-bottom-right-radius: 0px;
+border-bottom-left-radius: 0px;
+}
+
+.sign-up-button {
+margin-bottom: 20px;
+}
+}
